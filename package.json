@@ -1,0 +1,18 @@
+{
+  "name": "collaborative-canvas",
+  "version": "1.0.0",
+  "description": "1. cd server\r 2. npm install\r 3. node server.js\r 4. Server runs on http://localhost:3000",
+  "main": "index.js",
+  "scripts": {
+  "start": "node server/server.js"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1",
+    "ws": "^8.18.3"
+  }
+}

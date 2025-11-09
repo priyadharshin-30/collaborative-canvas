@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Collaborative Canvas</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="style.css">
+  <style>
+  .cursor-dot {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1000;
+  }
+</style>
+</head>
+<body>
+  <div id="toolbar">
+    <label>Room: <input id="room" value="default"/></label>
+    <label>Name: <input id="name" value="User"/></label>
+    <button id="joinBtn">Join</button>
+
+    <button id="brushBtn">Brush</button>
+    <button id="eraserBtn">Eraser</button>
+    <input id="color" type="color" value="#000000"/>
+    <input id="width" type="range" min="1" max="30" value="3"/>
+    <button id="undoBtn">Undo</button>
+    <button id="redoBtn">Redo</button>
+    <button id="clearBtn">Clear</button>
+  </div>
+  <div id="userList" class="user-list"></div>
+  <div id="onlineUsers" style="position: absolute; top: 10px; right: 10px; background: white; padding: 10px; border-radius: 8px; box-shadow: 0 0 5px rgba(0,0,0,0.2);">
+  <strong>Online:</strong><br>
+</div>
+
+  <div id="canvasWrap">
+    <canvas id="c"></canvas>
+  </div>
+
+  <div id="sidebar">
+    <h4>Users</h4>
+    <ul id="users"></ul>
+    <h4>Latency</h4>
+    <div id="latency">—</div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="websocket.js"></script>
+  <script src="canvas.js"></script>
+</body>
+</html>
